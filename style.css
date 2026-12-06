@@ -210,3 +210,17 @@ button,.button,.sidebar a,.bottom-nav a { transition: background-color .15s, bor
 }
 @media (max-width: 365px) { .top-brand { display: none; } }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition: none !important; animation: none !important; } }
+@media (min-width: 761px) and (max-width: 1020px) {
+  .match-panel tr:not(.static-row) > :is(th,td):nth-child(1),
+  .match-panel tr:not(.static-row) > :is(th,td):nth-child(5) { display: none; }
+  .match-panel tr:not(.static-row) td.empty { display: table-cell; }
+  .mobile-meta { display: block; }
+  .mobile-sort { display: grid; }
+  .match-panel tbody td:nth-child(2) { width: 52%; }
+  .match-panel .classification { min-width: 5.2rem; }
+  .match-panel table:has(.static-row) thead th { display: table-cell; }
+}
+@media (min-width: 366px) and (max-width: 420px) {
+  .topbar > .top-brand { display: inline; font-size: .79rem; white-space: nowrap; }
+  .topbar:has(#share-ai) > .top-brand { display: none; }
+}
