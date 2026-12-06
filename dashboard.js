@@ -3,6 +3,8 @@ const classes = { ATP: "Pre-filtro ATP", A: "Zero set vinti", B: "Nessun avversa
 const surfaces = { hard: "Cemento", clay: "Terra battuta", grass: "Erba", carpet: "Moquette", indoor: "indoor", outdoor: "outdoor" };
 const reasons = { current_atp_points: "Punti ATP presenti", career_coverage_insufficient: "Copertura storica insufficiente", current_atp_unknown: "Ranking corrente indeterminato" };
 const filters = ["search", "tournament", "surface", "match-date", "draw"];
+const matchFilters = ["category", "tournament", "surface", "date", "draw"];
+const matchCollator = new Intl.Collator("it", { numeric: true });
 const quick = { category: "", classification: "" };
 let current;
 let sort = ["date", 1];
@@ -27,11 +29,12 @@ function status(key) {
 export function visibleMatches(matches, values, order) {
   const query = normalize(values.search).trim().split(/\s+/).filter(Boolean);
   return matches.filter(row => {
+    if (!matchFilters.every(key => !values[key] || row[key] === values[key])) return false;
+    if (values.classification && !row.athletes.some(player => player.classification === values.classification)) return false;
+    if (!query.length) return true;
     const haystack = normalize([row.name, row.tournament, row.category, row.id, row.round, dateText(row.date)].join(" "));
-    return query.every(word => haystack.includes(word))
-      && ["category", "tournament", "surface", "date", "draw"].every(key => !values[key] || row[key] === values[key])
-      && (!values.classification || row.athletes.some(player => player.classification === values.classification));
-  }).sort((a, b) => order[1] * String(a[order[0]] ?? "").localeCompare(String(b[order[0]] ?? ""), "it", { numeric: true }));
+    return query.every(word => haystack.includes(word));
+  }).sort((a, b) => order[1] * matchCollator.compare(String(a[order[0]] ?? ""), String(b[order[0]] ?? "")));
 }
 
 function drawChart(counts) {
