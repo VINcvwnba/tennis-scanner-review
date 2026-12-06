@@ -2,7 +2,8 @@ const $ = id => document.getElementById(id);
 const classes = { ATP: "Pre-filtro ATP", A: "Zero set vinti", B: "Nessun avversario ATP", C: "Dati insufficienti", D: "Set vinto contro ATP" };
 const surfaces = { hard: "Cemento", clay: "Terra battuta", grass: "Erba", carpet: "Moquette", indoor: "indoor", outdoor: "outdoor" };
 const reasons = { current_atp_points: "Punti ATP presenti", career_coverage_insufficient: "Copertura storica insufficiente", current_atp_unknown: "Ranking corrente indeterminato" };
-const filters = ["search", "category", "tournament", "surface", "match-date", "filter"];
+const filters = ["search", "tournament", "surface", "match-date", "draw"];
+const quick = { category: "", classification: "" };
 let current;
 let sort = ["date", 1];
 
@@ -28,7 +29,7 @@ export function visibleMatches(matches, values, order) {
   return matches.filter(row => {
     const haystack = normalize([row.name, row.tournament, row.category, row.id, row.round, dateText(row.date)].join(" "));
     return query.every(word => haystack.includes(word))
-      && ["category", "tournament", "surface", "date"].every(key => !values[key] || row[key] === values[key])
+      && ["category", "tournament", "surface", "date", "draw"].every(key => !values[key] || row[key] === values[key])
       && (!values.classification || row.athletes.some(player => player.classification === values.classification));
   }).sort((a, b) => order[1] * String(a[order[0]] ?? "").localeCompare(String(b[order[0]] ?? ""), "it", { numeric: true }));
 }
@@ -38,7 +39,7 @@ function drawChart(counts) {
   $("chart").replaceChildren(...Object.entries(classes).map(([key, label]) => {
     const button = element("button", null, "bar-row");
     button.type = "button";
-    button.setAttribute("aria-pressed", $("filter").value === key);
+    button.setAttribute("aria-label", label + ": " + counts[key] + " giocatori. Mostra incontri");
     button.title = "Filtra: " + label;
     const track = element("span", null, "track");
     const fill = element("span", null, "fill badge-" + key);
@@ -48,9 +49,10 @@ function drawChart(counts) {
     caption.prepend(status(key));
     button.append(caption, track, element("strong", counts[key], "number"));
     button.onclick = () => {
-      $("filter").value = $("filter").value === key ? "" : key;
+      resetFilters();
+      quick.classification = key;
       render();
-      $("chart").querySelectorAll("button")[Object.keys(classes).indexOf(key)]?.focus();
+      location.hash = "matches";
     };
     return button;
   }));
@@ -104,13 +106,25 @@ function detail(match) {
     if (athlete.ranked_matches_observed != null) card.append(element("p",
       "Incontri ATP osservati: " + athlete.ranked_matches_observed + " · Set vinti: "
       + (athlete.sets_won_observed ?? "—") + " · Set persi: " + (athlete.sets_lost_observed ?? "—")));
-    for (const evidence of athlete.evidence_d ?? []) {
+    const history = athlete.history_evidence?.length ? athlete.history_evidence : (athlete.evidence_d ?? []);
+    const disclosure = element("details", null, "evidence");
+    if (history.length) disclosure.append(element("summary", "Evidenze storiche (" + history.length + ")"));
+    for (const evidence of history) {
       const sets = evidence.completed_sets?.map(pair =>
         (evidence.players_in_score_order?.[0] === athlete.player?.id ? pair : [...pair].reverse()).join("–")).join(", ");
-      card.append(element("p", [dateText(evidence.date), evidence.opponent?.name, sets,
-        "Set vinti: " + evidence.sets_won_observed].filter(Boolean).join(" · ")));
-      card.append(sourceLinks(evidence.sources ?? []));
+      const entry = element("div", null, "evidence-entry");
+      entry.append(element("strong", [dateText(evidence.date), evidence.opponent?.name, sets].filter(Boolean).join(" · ")));
+      const historical = evidence.opponent_historical_atp;
+      const snapshot = evidence.opponent_current_atp;
+      entry.append(element("p", [
+        historical?.status === "ranked" && "ATP all’incontro: " + historical.rank + " (" + historical.points + " pt)",
+        snapshot?.status === "ranked" && "ATP alla scansione: " + snapshot.rank + " (" + snapshot.points + " pt)",
+        evidence.sets_won_observed != null && "Set vinti osservati: " + evidence.sets_won_observed,
+      ].filter(Boolean).join(" · "), "muted"));
+      entry.append(sourceLinks([...(evidence.sources ?? []), historical?.source, snapshot?.source]));
+      disclosure.append(entry);
     }
+    if (history.length) card.append(disclosure);
     const athleteSources = sourceLinks([athlete.player?.source, atp?.source]);
     if (athleteSources.childElementCount) card.append(athleteSources);
     items.push(card);
@@ -128,7 +142,8 @@ function rowFor(match) {
   const time = formatTime(match);
   if (time) date.append(element("small", (match.time_status === "not_before" ? "Non prima delle " : "") + time));
   const names = element("td");
-  names.append(button, element("small", [match.round, drawText(match.draw)].filter(Boolean).join(" · ")));
+  names.append(button, element("small", [match.round, drawText(match.draw)].filter(Boolean).join(" · ")),
+    element("small", [dateText(match.date), match.tournament, match.category, surfaceText(match.surface)].filter(Boolean).join(" · "), "mobile-meta"));
   const classification = element("td", null, "classification");
   classification.append(...match.athletes.map(player => status(player.classification)));
   row.append(date, names, element("td", match.tournament ?? "—"), element("td", match.category ?? "—"),
@@ -136,21 +151,79 @@ function rowFor(match) {
   return row;
 }
 
+function resetFilters() {
+  filters.forEach(id => { $(id).value = ""; });
+  quick.category = "";
+  quick.classification = "";
+}
+
+function buildChips(id, key, values) {
+  $(id).replaceChildren(...values.map(([value, name]) => {
+    const button = element("button", name, "chip");
+    button.type = "button";
+    button.dataset.key = key;
+    button.dataset.value = value;
+    button.setAttribute("aria-pressed", quick[key] === value);
+    if (key === "classification" && value) {
+      button.replaceChildren(status(value));
+      button.setAttribute("aria-label", name);
+      button.title = name;
+    }
+    button.onclick = () => {
+      quick[key] = quick[key] === value ? "" : value;
+      render();
+    };
+    return button;
+  }));
+}
+
+function drawOverview(report) {
+  const counts = Object.fromEntries(Object.keys(classes).map(key => [key, 0]));
+  for (const row of Object.values(report.results)) if (Object.hasOwn(counts, row.classification)) counts[row.classification]++;
+  metrics(report.matches ?? current.length, report.players ?? Object.keys(report.results).length, counts);
+  drawChart(counts);
+  const groups = new Map();
+  for (const match of current) groups.set(match.draw ?? "", (groups.get(match.draw ?? "") ?? 0) + 1);
+  $("draw-chart").replaceChildren(...[...groups].map(([draw, count]) => {
+    const bar = element("button", null, "bar-row");
+    bar.type = "button";
+    const track = element("span", null, "track");
+    const fill = element("span", null, "fill draw-fill");
+    fill.style.setProperty("--size", count / current.length * 100 + "%");
+    track.append(fill);
+    bar.append(element("span", drawText(draw)), track, element("strong", count, "number"));
+    bar.disabled = !draw;
+    bar.onclick = () => {
+      resetFilters();
+      $("draw").value = draw;
+      render();
+      location.hash = "matches";
+    };
+    return bar;
+  }));
+  const preview = [...current].sort((a, b) => (a.date ?? "").localeCompare(b.date ?? "")
+    || (formatTime(a) ?? "99:99").localeCompare(formatTime(b) ?? "99:99")).slice(0, 3);
+  $("preview-list").replaceChildren(...(preview.length ? preview.map(match => {
+    const item = element("li");
+    const button = element("button", match.name, "match-name");
+    button.type = "button";
+    button.onclick = () => detail(match);
+    const meta = element("div", null, "preview-meta");
+    meta.append(element("small", [match.tournament, match.category, drawText(match.draw)].filter(Boolean).join(" · ")),
+      ...match.athletes.map(player => status(player.classification)));
+    item.append(button, meta);
+    return item;
+  }) : [element("li", "Nessun incontro nel report.")]));
+}
+
 function render() {
   if (!current) return;
-  const values = { search: $("search").value, category: $("category").value, tournament: $("tournament").value,
-    surface: $("surface").value, date: $("match-date").value, classification: $("filter").value };
+  const values = { search: $("search").value, ...quick, tournament: $("tournament").value,
+    surface: $("surface").value, date: $("match-date").value, draw: $("draw").value };
   const rows = visibleMatches(current, values, sort);
-  const unique = new Map(rows.flatMap(match => match.players.map((id, index) => [id, match.athletes[index].classification])));
-  const counts = Object.fromEntries(Object.keys(classes).map(key => [key, 0]));
-  for (const key of unique.values()) if (Object.hasOwn(counts, key)) counts[key]++;
-  metrics(rows.length, unique.size, counts);
-  // Keep the distribution independent of the selected class so it remains useful as a filter.
-  const comparable = visibleMatches(current, { ...values, classification: "" }, sort);
-  const distribution = new Map(comparable.flatMap(match => match.players.map((id, index) => [id, match.athletes[index].classification])));
-  const chartCounts = Object.fromEntries(Object.keys(classes).map(key => [key, 0]));
-  for (const key of distribution.values()) if (Object.hasOwn(chartCounts, key)) chartCounts[key]++;
-  drawChart(chartCounts);
+  for (const chip of document.querySelectorAll(".chip")) {
+    chip.setAttribute("aria-pressed", quick[chip.dataset.key] === chip.dataset.value);
+  }
   $("shown").textContent = rows.length + " di " + current.length + " incontri · La classe si applica ad almeno un giocatore";
   const empty = element("tr");
   const cell = element("td", "Nessun incontro corrisponde ai filtri.", "empty");
@@ -178,11 +251,16 @@ export function showReport(report, title) {
       classification: athletes.map(row => row.classification ?? "—").join(" / ") };
   });
   $("context").textContent = [title, dateText(report.schedule_date), report.as_of && "Ranking al " + dateText(report.as_of)].filter(Boolean).join(" · ");
-  for (const key of ["category", "tournament", "surface"]) populate(key, current.map(row => row[key]), key === "surface" ? surfaceText : String);
+  for (const key of ["tournament", "surface", "draw"]) populate(key, current.map(row => row[key]),
+    key === "surface" ? surfaceText : key === "draw" ? drawText : String);
   populate("match-date", current.map(row => row.date), dateText);
-  populate("filter", Object.keys(classes), key => key + " · " + classes[key]);
-  $("search").value = "";
+  resetFilters();
+  const categories = [...new Set(current.map(row => row.category).filter(Boolean))].sort();
+  buildChips("quick-category", "category", [["", "Tutte le categorie"], ...categories.map(key => [key, key])]);
+  buildChips("quick-class", "classification", [["", "Tutte le classi"], ...Object.entries(classes)]);
   $("filters").hidden = false;
+  $("quick-filters").hidden = false;
+  drawOverview(report);
   render();
 }
 
@@ -203,9 +281,28 @@ export function initializeShell() {
   };
   if (!$("sidebar")) return;
   const mobile = matchMedia("(max-width: 760px)");
+  const views = [...document.querySelectorAll("[data-view]")];
+  const nav = [...document.querySelectorAll("nav a[href^='#']")];
+  function route(focus = false) {
+    const requested = location.hash.slice(1);
+    const active = views.some(view => view.id === requested) ? requested : "overview";
+    for (const view of views) view.hidden = view.id !== active;
+    for (const link of nav) {
+      if (link.hash === "#" + active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    if (focus) {
+      $(active).querySelector("[tabindex='-1']")?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+    $("layout").classList.remove("open");
+    syncNavigation();
+  }
+
   const syncNavigation = () => $("navigation").setAttribute("aria-expanded",
     mobile.matches ? $("layout").classList.contains("open") : !$("layout").classList.contains("compact"));
-  syncNavigation();
+  route();
+  window.addEventListener("hashchange", () => route(true));
   mobile.addEventListener("change", syncNavigation);
   $("navigation").onclick = () => {
     $("layout").classList.toggle(mobile.matches ? "open" : "compact");
@@ -218,14 +315,20 @@ export function initializeShell() {
     }
   });
   filters.forEach(id => $(id).addEventListener(id === "search" ? "input" : "change", render));
-  $("reset").onclick = () => { filters.forEach(id => { $(id).value = ""; }); render(); };
+  $("reset").onclick = () => { resetFilters(); render(); };
+  function updateSort(key) {
+    sort = [key, sort[0] === key ? -sort[1] : 1];
+    $("mobile-sort").value = key;
+    $("sort-direction").textContent = sort[1] === 1 ? "Crescente" : "Decrescente";
+    $("sort-direction").setAttribute("aria-pressed", sort[1] === -1);
+    document.querySelectorAll("th[aria-sort]").forEach(node => node.removeAttribute("aria-sort"));
+    document.querySelector(`[data-sort="${key}"]`)?.closest("th")
+      .setAttribute("aria-sort", sort[1] === 1 ? "ascending" : "descending");
+    render();
+  }
+  $("sort-direction").onclick = () => updateSort(sort[0]);
+  $("mobile-sort").onchange = event => updateSort(event.target.value);
   for (const button of document.querySelectorAll("[data-sort]")) {
-    button.onclick = () => {
-      const key = button.dataset.sort;
-      sort = [key, sort[0] === key ? -sort[1] : 1];
-      document.querySelectorAll("th[aria-sort]").forEach(node => node.removeAttribute("aria-sort"));
-      button.closest("th").setAttribute("aria-sort", sort[1] === 1 ? "ascending" : "descending");
-      render();
-    };
+    button.onclick = () => updateSort(button.dataset.sort);
   }
 }

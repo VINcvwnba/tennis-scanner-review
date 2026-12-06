@@ -6,7 +6,7 @@ Il progetto seleziona incontri di singolare maschile ITF M15/M25 per analisi suc
 
 Operativi: import delle evidenze JSON e del palinsesto CSV, scelta della data del palinsesto e della data di valutazione, filtro ITF M15/M25, classificazione per giocatore, riepilogo, filtri per esito, collegamenti alle fonti ed esportazione JSON. L'interfaccia operativa elabora gli input nel browser con Python tramite Pyodide. Il motore locale offre anche un archivio SQLite. L'archivio locale e quello web non sono sincronizzati.
 
-L'interfaccia comprende Panoramica, Incontri e Nuova scansione. Panoramica mostra indicatori e barre delle classificazioni cliccabili. Incontri ha ricerca, filtri per categoria, torneo, superficie, data e classe, ordinamento per colonna e schede di dettaglio. Nuova scansione accetta evidenze JSON, CSV facoltativo e date. Il menu laterale si richiude e il tema scuro o chiaro è memorizzato nel browser. Il pulsante Condividi con AI include il riferimento GitHub verificato. La demo riproduce gli incontri reali con alias P01, P02 e così via. Mostra una tabella statica senza JavaScript e abilita filtri e schede quando JavaScript è disponibile.
+L'interfaccia apre tre viste distinte senza ricaricare il documento: Panoramica, Incontri e, nell'app privata, Nuova scansione. Panoramica riassume il report ed espone grafici cliccabili per classificazioni e tabelloni. Incontri combina pulsanti per categoria e classe, ricerca immediata, filtri per torneo, superficie, data e tabellone, ordinamento e schede laterali. Le evidenze storiche già presenti nel report sono espandibili nell'app privata. La navigazione laterale si richiude e, su smartphone, è disponibile una barra in basso. Il tema scelto è memorizzato nel browser. La demo riproduce gli incontri reali con alias P01, P02 e così via, e mostra anche una tabella statica consultabile senza JavaScript. Condividi con AI include il riferimento GitHub verificato.
 
 Da sviluppare: feed ITF gratuito autorizzato, aggiornamento automatico, copertura storica più ampia, protocollo eseguibile in otto sezioni, archivio web delle valutazioni, PDF/XLSX/CSV, modelli predittivi, contabilità personale e verifica delle strategie.
 
@@ -100,3 +100,10 @@ Accesso e copertura fonti, palinsesto, storici e classifiche ATP. Database e mot
 - Le barre delle classificazioni filtrano il campione. I contatori riflettono gli incontri visualizzati e deduplicano i giocatori.
 - La demo usa gli incontri reali del campione con alias per i giocatori e offre una tabella leggibile senza JavaScript. L'app privata conserva profili, evidenze, importazione ed esportazione.
 - Il messaggio Condividi con AI include il documento GitHub verificato.
+
+## 0.4.0
+
+- Panoramica del report, Incontri e Nuova scansione sono viste distinte con navigazione senza ricaricamento e barra inferiore su smartphone.
+- Pulsanti rapidi per categoria e classe, filtri per tabellone e altri attributi, ricerca immediata e ordinamento su desktop e smartphone.
+- Grafici per classi e tabelloni, anteprima degli incontri e schede laterali con evidenze espandibili se disponibili.
+- Demo pubblica con alias e alternativa HTML leggibile senza JavaScript. L'app operativa conserva importazione, esportazione e risultati privati.
