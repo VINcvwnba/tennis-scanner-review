@@ -1,17 +1,56 @@
-<!doctype html><html lang="it"><meta charset="utf-8">
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo Tennis Scanner</title><link rel="stylesheet" href="./review.css">
-<main><nav><a href="./">Demo</a> <a href="./documentazione.html">Documentazione</a>
-<a href="./progetto.txt">Testo semplice</a> <a href="https://tennis-scanner-itf.jazzypier32.chatgpt.site/">App operativa</a></nav><header><p>Singolare maschile · ITF M15 / M25</p><h1>Tennis Scanner &amp; Analytics</h1>
-<p>Dimostrazione pubblica in sola lettura</p></header>
-<section><h2>Nuova scansione</h2><p>Anteprima dell'interfaccia operativa.</p>
-<fieldset disabled><legend>Campi di importazione</legend>
-<label>Evidenze JSON <input type="file"></label><label>Palinsesto CSV facoltativo <input type="file"></label>
-<label>Data del palinsesto <input type="date" value="2026-01-06"></label>
-<label>Data di valutazione facoltativa <input type="date" value="2026-01-06"></label>
-<button>Scansiona</button><button>Condividi con AI</button></fieldset></section>
-<section><h2>Risultati</h2><p>Campione storico del 2026-01-06 · 10 incontri · 20 giocatori</p>
-<table><caption>Esiti aggregati</caption><thead><tr><th>Classe</th><th>Giocatori</th></tr></thead><tbody><tr><th scope='row'>ATP</th><td>14</td></tr><tr><th scope='row'>A</th><td>0</td></tr><tr><th scope='row'>B</th><td>0</td></tr><tr><th scope='row'>C</th><td>5</td></tr><tr><th scope='row'>D</th><td>1</td></tr></tbody></table>
-<p>ATP indica l'esclusione preliminare. C indica dati insufficienti. D indica un set vinto contro un classificato.</p>
-<fieldset disabled><legend>Controlli nell'app operativa</legend><label>Mostra <select><option>Tutti gli esiti</option></select></label><button>Scarica report JSON</button></fieldset></section>
-<section><h2>Protocollo e valutazione</h2><p>Il protocollo in otto punti e la metodologia predittiva prevista sono descritti nella <a href="./documentazione.html">documentazione</a>.</p></section></main></html>
+<title>Tennis Scanner & Analytics — Demo</title><link rel="stylesheet" href="./review.css"></head>
+<body><header class="topbar"><div class="shell topbar-inner">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Tennis Scanner</a>
+<nav aria-label="Navigazione principale" class="nav"><a href="./" aria-current="page">Demo</a>
+<a href="./documentazione.html">Documentazione</a></nav>
+<a class="button button-outline" href="https://tennis-scanner-itf.jazzypier32.chatgpt.site/">App operativa</a>
+</div></header>
+<main class="shell">
+<section class="hero" aria-labelledby="title">
+  <div class="hero-copy">
+    <p class="eyebrow"><span aria-hidden="true"></span> Singolare maschile · ITF M15 / M25</p>
+    <h1 id="title">Tennis Scanner<br><span>&amp; Analytics</span></h1>
+    <p>Esplora la scansione di un campione reale, dalle qualificazioni al tabellone principale.</p>
+    <a class="button button-primary" href="#risultati">Vedi i risultati</a>
+  </div>
+  <div class="court" aria-hidden="true"><div class="court-lines"></div><span class="court-ball"></span></div>
+</section>
+<section class="results" id="risultati" aria-labelledby="results-title">
+  <div class="section-head">
+    <div><h2 id="results-title">Risultati della scansione</h2><p>Campione storico · <time datetime="2026-01-06">6 gennaio 2026</time></p></div>
+    <span class="read-only">Sola lettura</span>
+  </div>
+  <dl class="metrics">
+    <div><dt>Incontri analizzati</dt><dd>10</dd></div>
+    <div><dt>Giocatori esaminati</dt><dd>20</dd></div>
+    <div><dt>Esclusi dal pre-filtro ATP</dt><dd>14</dd></div>
+    <div><dt>Dati insufficienti</dt><dd>5</dd></div>
+  </dl>
+  <div class="results-grid">
+    <section class="panel" aria-labelledby="classes-title">
+      <h3 id="classes-title">Distribuzione degli esiti</h3>
+      <div class="distribution" aria-hidden="true"><span class="segment code-atp" style="--units:14"></span><span class="segment code-c" style="--units:5"></span><span class="segment code-d" style="--units:1"></span></div>
+      <table><thead><tr><th scope="col">Classe e criterio</th><th scope="col">Giocatori</th></tr></thead>
+      <tbody><tr><th scope="row"><span class="code code-atp">ATP</span><span>Punti ATP già presenti</span></th><td><strong>14</strong></td></tr>
+<tr><th scope="row"><span class="code code-a">A</span><span>Zero set vinti contro avversari ATP</span></th><td><strong>0</strong></td></tr>
+<tr><th scope="row"><span class="code code-b">B</span><span>Nessun avversario ATP nello storico</span></th><td><strong>0</strong></td></tr>
+<tr><th scope="row"><span class="code code-c">C</span><span>Dati insufficienti</span></th><td><strong>5</strong></td></tr>
+<tr><th scope="row"><span class="code code-d">D</span><span>Almeno un set vinto contro ATP</span></th><td><strong>1</strong></td></tr></tbody></table>
+    </section>
+    <aside class="guide" aria-labelledby="guide-title">
+      <h3 id="guide-title">Come funziona</h3>
+      <dl>
+        <dt>Palinsesto</dt><dd>L’app importa gli incontri e le evidenze da CSV e JSON.</dd>
+        <dt>Pre-filtro ATP</dt><dd>Esclude chi aveva almeno un punto nella classifica applicabile alla data della scansione.</dd>
+        <dt>Verifica dello storico</dt><dd>Controlla i set contro avversari classificati. Se le evidenze non bastano, assegna la classe C.</dd>
+      </dl>
+      <a class="guide-link" href="./documentazione.html">Leggi il protocollo e le fonti</a>
+    </aside>
+  </div>
+</section></main>
+<footer class="shell footer"><span>Tennis Scanner &amp; Analytics</span>
+<a href="./progetto.txt">Documentazione in testo semplice</a></footer>
+</body></html>
