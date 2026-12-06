@@ -1,4 +1,4 @@
-# Tennis Scanner & Analytics
+# PIERscanner Scappati di Casa
 
 Il progetto seleziona incontri di singolare maschile ITF M15/M25 per analisi successive. L'obiettivo è rendere verificabile ogni esclusione e distinguere l'assenza di prove dall'assenza di risultati sportivi. Il budget aggiuntivo è €0.
 
@@ -107,3 +107,7 @@ Accesso e copertura fonti, palinsesto, storici e classifiche ATP. Database e mot
 - Pulsanti rapidi per categoria e classe, filtri per tabellone e altri attributi, ricerca immediata e ordinamento su desktop e smartphone.
 - Grafici per classi e tabelloni, anteprima degli incontri e schede laterali con evidenze espandibili se disponibili.
 - Demo pubblica con alias e alternativa HTML leggibile senza JavaScript. L'app operativa conserva importazione, esportazione e risultati privati.
+
+## 0.4.1
+
+- Il nome ufficiale diventa PIERscanner Scappati di Casa. Nuovo logo, favicon e intestazioni nella demo e nell'app operativa.

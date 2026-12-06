@@ -224,3 +224,12 @@ button,.button,.sidebar a,.bottom-nav a { transition: background-color .15s, bor
   .topbar > .top-brand { display: inline; font-size: .79rem; white-space: nowrap; }
   .topbar:has(#share-ai) > .top-brand { display: none; }
 }
+
+.brand-symbol { display: block; flex: 0 0 2.35rem; width: 2.35rem; height: 2.35rem; }
+.wordmark { font-weight: 850; letter-spacing: -.035em; line-height: 1.05; white-space: nowrap; }
+.wordmark > span { color: var(--accent); font-weight: 710; }
+:root[data-theme=light] .wordmark > span { color: #355518; }
+.wordmark small { display: block; color: var(--muted); font-size: .73rem; font-weight: 570; letter-spacing: .018em; margin-top: .2rem; }
+.topbar > .top-brand { color: var(--ink); }
+@media (max-width: 760px) { .topbar > .top-brand { display: inline-block; font-size: .88rem; } }
+@media (max-width: 365px) { .topbar:has(#share-ai) > .top-brand { display: none; } }
