@@ -4,11 +4,37 @@ Il progetto seleziona incontri di singolare maschile ITF M15/M25 per analisi suc
 
 ## Stato dell'applicazione
 
-Operativi: import delle evidenze JSON e del palinsesto CSV, scelta della data del palinsesto e della data di valutazione, filtro ITF M15/M25, classificazione per giocatore, riepilogo, filtri per esito, collegamenti alle fonti ed esportazione JSON. L'interfaccia operativa elabora gli input nel browser con Python tramite Pyodide. Il motore locale offre anche un archivio SQLite. L'archivio locale e quello web non sono sincronizzati.
+Nel prototipo precedente: import delle evidenze JSON e del palinsesto CSV, scelta della data del palinsesto e della data di valutazione, filtro ITF M15/M25, classificazione per giocatore, riepilogo, filtri per esito, collegamenti alle fonti ed esportazione JSON. L'interfaccia operativa elabora gli input nel browser con Python tramite Pyodide. Il motore locale offre anche un archivio SQLite. L'archivio locale e quello web non sono sincronizzati.
 
 L'interfaccia apre tre viste distinte senza ricaricare il documento: Panoramica, Incontri e, nell'app privata, Nuova scansione. Panoramica riassume il report ed espone grafici cliccabili per classificazioni e tabelloni. Incontri combina pulsanti per categoria e classe, ricerca immediata, filtri per torneo, superficie, data e tabellone, ordinamento e schede laterali. Le evidenze storiche già presenti nel report sono espandibili nell'app privata. La navigazione laterale si richiude e, su smartphone, è disponibile una barra in basso. Il tema scelto è memorizzato nel browser. La demo riproduce gli incontri reali con alias P01, P02 e così via, e mostra anche una tabella statica consultabile senza JavaScript. Condividi con AI include il riferimento GitHub verificato.
 
-Da sviluppare: feed ITF gratuito autorizzato, aggiornamento automatico, copertura storica più ampia, protocollo eseguibile in otto sezioni, archivio web delle valutazioni, PDF/XLSX/CSV, modelli predittivi, contabilità personale e verifica delle strategie.
+Altre attività previste: archivio web delle valutazioni, PDF/XLSX/CSV, modelli predittivi, contabilità personale e verifica delle strategie.
+
+## Acquisizione automatica e scansione per data
+
+Priorità di sviluppo: nell’app operativa, selezionare la data e premere «Avvia scansione». L’app acquisisce e aggiorna in automatico i palinsesti ATP, WTA, Challenger e ITF, recupera statistiche e storici, incrocia le fonti autorizzate, applica gli otto punti del protocollo e mostra analisi, classificazioni A–D e stato della copertura nella dashboard.
+
+Gli utenti possono usare l’app senza procurarsi file o dati. L’importazione JSON/CSV può rimanere tra gli strumenti tecnici facoltativi per gli amministratori. Questo flusso sostituisce il requisito di importazione descritto per il prototipo.
+
+Acquisizioni e aggiornamenti si eseguono nell’ambiente privato. Ogni scansione conserva data, fonti, orari di acquisizione e limiti per circuito. Se una fonte è indisponibile o la quota gratuita è esaurita, la dashboard segnala la lacuna e indica la data dell’ultimo aggiornamento disponibile. Dati mancanti, palinsesti vuoti confermati e risultati sportivi osservati sono stati distinti.
+
+Le soglie A–D e il pre-filtro ATP documentati sotto riguardano il perimetro originale ITF M15/M25 maschile. L’estensione agli altri circuiti richiede regole validate per quei circuiti. Il flusso automatico e l’applicazione integrale del protocollo sono requisiti di sviluppo.
+
+## Fonti candidate con budget aggiuntivo di €0
+
+Live Tennis API Free pubblicizza palinsesti ATP, WTA, Challenger e ITF senza carta. Lo storico completo degli incontri conclusi è fuori dal piano base gratuito. Prima dell’attivazione, verificare copertura e quota effettiva del profilo tramite l’API e rispettare le restrizioni sulla redistribuzione. Piano gratuito — https://livetennisapi.com/pricing Termini — https://livetennisapi.com/terms
+
+TennisAPI.dev offre un piano senza carta con 500 richieste mensili e una finestra storica gratuita limitata. I CSV pubblici di incontri e ranking sono disponibili senza chiave e possono essere valutati come riscontro automatico, previa verifica delle condizioni per l’uso previsto. Le istantanee scaricabili possono essere arretrate e non certificano la classifica corrente o la copertura di un circuito. Piano gratuito — https://tennisapi.dev/free-tennis-api/ Dataset — https://tennisapi.dev/tennis-csv-dataset/ Termini — https://citoapi.com/terms/
+
+Gli archivi Sackmann sono candidati per confronti storici entro il perimetro della licenza CC BY-NC-SA 4.0, che richiede attribuzione, limita l’uso a fini non commerciali e impone la stessa licenza per la condivisione di materiale adattato. Per ITF, ATP, WTA e i siti di risultati occorre verificare i termini prima di automatizzare la raccolta. Licenza — https://creativecommons.org/licenses/by-nc-sa/4.0/ Termini ITF — https://www.itftennis.com/en/about-us/terms-conditions/
+
+La copertura gratuita integrale degli otto punti resta da dimostrare. Le lacune possono riguardare qualificazioni, doppio, junior, ranking storici e dettagli del torneo. Nessun rinnovo a pagamento o addebito oltre quota è previsto.
+
+## App operativa e demo pubblica
+
+L’app operativa richiede un ambiente privato con accesso autenticato. Credenziali, sorgente del motore, evidenze, archivio e risultati delle scansioni risiedono nell’ambiente privato.
+
+GitHub Pages ospita la demo statica in sola lettura e la documentazione pubblica. Il JavaScript della demo è scaricabile e rende il campione storico. La demo conserva alias, date e dettagli dei tornei: gli alias riducono la visibilità dei nomi, ma il confronto con ordini di gioco pubblici può permettere di riconoscere gli incontri.
 
 ## Logica del motore
 
@@ -44,7 +70,7 @@ Applicazione web privata e responsive per smartphone, tablet e computer. Budget 
 
 ## Scanner
 
-Palinsesto per oggi, domani e altre date disponibili. Perimetro iniziale ITF M15/M25 maschile, singolare, qualificazioni e principale. Fonte preferita Sofascore quando accessibile gratuitamente e con autorizzazione. Adattatori espandibili. Import manuale dei calendari autorizzati quando manca un feed.
+Palinsesto per oggi, domani e altre date disponibili. Perimetro iniziale ITF M15/M25 maschile, singolare, qualificazioni e principale. Fonte preferita Sofascore quando accessibile gratuitamente e con autorizzazione. Adattatori espandibili. Acquisizione automatica tramite fonti autorizzate. L’importazione manuale è facoltativa e riservata agli amministratori.
 
 Pre-filtro ATP di singolare con almeno un punto nella classifica ufficiale corrente. Questo esito è distinto dalla presenza di set vinti contro avversari classificati. Confrontare tutta la carriera documentata, comprese qualificazioni ITF e Challenger, junior, UTR e altri singolari pertinenti. L'avversario rientra nel filtro se aveva almeno un punto ATP al momento dell'incontro o nella classifica corrente della scansione. Un solo set completato e vinto comporta esclusione D anche in una sconfitta. A indica uno o più avversari ATP e nessun set vinto con copertura sufficiente. B indica nessun avversario ATP con copertura sufficiente. C indica che una lacuna può cambiare l'esito. Una prova D resta valida anche se il resto dello storico è incompleto.
 
