@@ -1,56 +1,42 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tennis Scanner & Analytics — Demo</title><link rel="stylesheet" href="./review.css"></head>
-<body><header class="topbar"><div class="shell topbar-inner">
-<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Tennis Scanner</a>
-<nav aria-label="Navigazione principale" class="nav"><a href="./" aria-current="page">Demo</a>
-<a href="./documentazione.html">Documentazione</a></nav>
-<a class="button button-outline" href="https://tennis-scanner-itf.jazzypier32.chatgpt.site/">App operativa</a>
-</div></header>
-<main class="shell">
-<section class="hero" aria-labelledby="title">
-  <div class="hero-copy">
-    <p class="eyebrow"><span aria-hidden="true"></span> Singolare maschile · ITF M15 / M25</p>
-    <h1 id="title">Tennis Scanner<br><span>&amp; Analytics</span></h1>
-    <p>Esplora la scansione di un campione reale, dalle qualificazioni al tabellone principale.</p>
-    <a class="button button-primary" href="#risultati">Vedi i risultati</a>
-  </div>
-  <div class="court" aria-hidden="true"><div class="court-lines"></div><span class="court-ball"></span></div>
-</section>
-<section class="results" id="risultati" aria-labelledby="results-title">
-  <div class="section-head">
-    <div><h2 id="results-title">Risultati della scansione</h2><p>Campione storico · <time datetime="2026-01-06">6 gennaio 2026</time></p></div>
-    <span class="read-only">Sola lettura</span>
-  </div>
-  <dl class="metrics">
-    <div><dt>Incontri analizzati</dt><dd>10</dd></div>
-    <div><dt>Giocatori esaminati</dt><dd>20</dd></div>
-    <div><dt>Esclusi dal pre-filtro ATP</dt><dd>14</dd></div>
-    <div><dt>Dati insufficienti</dt><dd>5</dd></div>
-  </dl>
-  <div class="results-grid">
-    <section class="panel" aria-labelledby="classes-title">
-      <h3 id="classes-title">Distribuzione degli esiti</h3>
-      <div class="distribution" aria-hidden="true"><span class="segment code-atp" style="--units:14"></span><span class="segment code-c" style="--units:5"></span><span class="segment code-d" style="--units:1"></span></div>
-      <table><thead><tr><th scope="col">Classe e criterio</th><th scope="col">Giocatori</th></tr></thead>
-      <tbody><tr><th scope="row"><span class="code code-atp">ATP</span><span>Punti ATP già presenti</span></th><td><strong>14</strong></td></tr>
-<tr><th scope="row"><span class="code code-a">A</span><span>Zero set vinti contro avversari ATP</span></th><td><strong>0</strong></td></tr>
-<tr><th scope="row"><span class="code code-b">B</span><span>Nessun avversario ATP nello storico</span></th><td><strong>0</strong></td></tr>
-<tr><th scope="row"><span class="code code-c">C</span><span>Dati insufficienti</span></th><td><strong>5</strong></td></tr>
-<tr><th scope="row"><span class="code code-d">D</span><span>Almeno un set vinto contro ATP</span></th><td><strong>1</strong></td></tr></tbody></table>
+<html lang="it" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennis Scanner &amp; Analytics — Demo</title><link rel="stylesheet" href="./style.css">
+<script type="module" src="./demo.js"></script></head><body><div class="layout" id="layout">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#overview"><span class="mark" aria-hidden="true">T</span><span class="nav-copy">Tennis Scanner<small>Analytics</small></span></a>
+  <nav aria-label="Navigazione principale">
+    <a href="#overview"><span aria-hidden="true">▦</span><span class="nav-copy">Panoramica</span></a>
+    <a href="#matches"><span aria-hidden="true">☷</span><span class="nav-copy">Incontri</span></a>
+
+    <a href="./documentazione.html"><span aria-hidden="true">▤</span><span class="nav-copy">Documentazione</span></a>
+    <a href="https://tennis-scanner-itf.jazzypier32.chatgpt.site/"><span aria-hidden="true">↗</span><span class="nav-copy">App operativa</span></a>
+  </nav>
+</aside>
+<div class="workspace">
+  <header class="topbar"><button type="button" class="icon" id="navigation" aria-controls="sidebar" aria-expanded="true" aria-label="Comprimi o espandi il menu">☰</button><span>Demo pubblica · Sola lettura</span><div class="top-actions"><button type="button" id="theme" class="theme" aria-pressed="false">☼ <span>Tema chiaro</span></button></div></header>
+  <main>
+    <section id="overview" aria-labelledby="heading">
+      <div class="heading"><div><p class="eyebrow">ITF MASCHILE <span>·</span> M15 / M25</p><h1 id="heading">Tennis Scanner <span>&amp; Analytics</span></h1><p id="context" class="muted">Campione storico · 06/01/2026 · Giocatori anonimizzati</p></div><a class="button primary" href="./documentazione.html">Protocollo e fonti</a></div>
+      <dl class="metrics" id="counts"><div class="metric"><dt>Incontri</dt><dd>10</dd></div><div class="metric"><dt>Giocatori</dt><dd>20</dd></div><div class="metric"><dt>Pre-filtro ATP</dt><dd>14</dd></div><div class="metric"><dt>Dati insufficienti</dt><dd>5</dd></div></dl>
+      <section class="panel chart" aria-labelledby="chart-title"><div class="panel-head"><div><h2 id="chart-title">Distribuzione delle classificazioni</h2><p class="muted">Giocatori unici per ricerca e filtri del palinsesto</p></div></div><div class="chart-bars" id="chart"><div class="bar-row"><span class="bar-label"><span class="badge badge-ATP">ATP</span>Pre-filtro ATP</span><span class="track" aria-hidden="true"><span class="fill badge-ATP" style="--size:100.00%"></span></span><strong class="number">14</strong></div><div class="bar-row"><span class="bar-label"><span class="badge badge-A">A</span>Zero set vinti</span><span class="track" aria-hidden="true"><span class="fill badge-A" style="--size:0.00%"></span></span><strong class="number">0</strong></div><div class="bar-row"><span class="bar-label"><span class="badge badge-B">B</span>Nessun avversario ATP</span><span class="track" aria-hidden="true"><span class="fill badge-B" style="--size:0.00%"></span></span><strong class="number">0</strong></div><div class="bar-row"><span class="bar-label"><span class="badge badge-C">C</span>Dati insufficienti</span><span class="track" aria-hidden="true"><span class="fill badge-C" style="--size:35.71%"></span></span><strong class="number">5</strong></div><div class="bar-row"><span class="bar-label"><span class="badge badge-D">D</span>Set vinto contro ATP</span><span class="track" aria-hidden="true"><span class="fill badge-D" style="--size:7.14%"></span></span><strong class="number">1</strong></div></div></section>
     </section>
-    <aside class="guide" aria-labelledby="guide-title">
-      <h3 id="guide-title">Come funziona</h3>
-      <dl>
-        <dt>Palinsesto</dt><dd>L’app importa gli incontri e le evidenze da CSV e JSON.</dd>
-        <dt>Pre-filtro ATP</dt><dd>Esclude chi aveva almeno un punto nella classifica applicabile alla data della scansione.</dd>
-        <dt>Verifica dello storico</dt><dd>Controlla i set contro avversari classificati. Se le evidenze non bastano, assegna la classe C.</dd>
-      </dl>
-      <a class="guide-link" href="./documentazione.html">Leggi il protocollo e le fonti</a>
-    </aside>
-  </div>
-</section></main>
-<footer class="shell footer"><span>Tennis Scanner &amp; Analytics</span>
-<a href="./progetto.txt">Documentazione in testo semplice</a></footer>
-</body></html>
+
+    <section class="panel matches" id="matches" aria-labelledby="match-title">
+      <div class="panel-head"><div><h2 id="match-title">Incontri</h2><p id="shown" class="muted" aria-live="polite">10 incontri del campione</p></div></div>
+      <div class="filters" id="filters" hidden>
+        <label class="search">Ricerca<input id="search" type="search" placeholder="Giocatore, torneo o incontro"></label>
+        <label>Categoria<select id="category"><option value="">Tutte</option></select></label>
+        <label>Torneo<select id="tournament"><option value="">Tutti</option></select></label>
+        <label>Superficie<select id="surface"><option value="">Tutte</option></select></label>
+        <label>Data<select id="match-date"><option value="">Tutte</option></select></label>
+        <label>Classe<select id="filter"><option value="">Tutte</option></select></label>
+        <button id="reset" type="button">Azzera</button>
+      </div>
+      <div class="table-wrap" tabindex="0" aria-label="Tabella incontri, scorribile orizzontalmente"><table><thead><tr><th scope="col" aria-sort="ascending"><button data-sort="date">Data</button></th><th scope="col"><button data-sort="name">Incontro</button></th><th scope="col"><button data-sort="tournament">Torneo</button></th><th scope="col"><button data-sort="category">Categoria</button></th><th scope="col"><button data-sort="surface">Superficie</button></th><th scope="col"><button data-sort="classification">Classi</button></th></tr></thead><tbody id="players"><tr><td>06/01/2026</td><td>Giocatore P01 vs Giocatore P02</td><td>Manacor</td><td>M15</td><td>hard_outdoor</td><td>ATP / ATP</td></tr><tr><td>06/01/2026</td><td>Giocatore P03 vs Giocatore P04</td><td>Manacor</td><td>M15</td><td>hard_outdoor</td><td>ATP / C</td></tr><tr><td>06/01/2026</td><td>Giocatore P05 vs Giocatore P06</td><td>Manacor</td><td>M15</td><td>hard_outdoor</td><td>ATP / C</td></tr><tr><td>06/01/2026</td><td>Giocatore P07 vs Giocatore P08</td><td>Manacor</td><td>M15</td><td>hard_outdoor</td><td>C / C</td></tr><tr><td>06/01/2026</td><td>Giocatore P09 vs Giocatore P10</td><td>Manacor</td><td>M15</td><td>hard_outdoor</td><td>D / ATP</td></tr><tr><td>06/01/2026</td><td>Giocatore P11 vs Giocatore P12</td><td>Manacor</td><td>M15</td><td>hard_outdoor</td><td>ATP / ATP</td></tr><tr><td>06/01/2026</td><td>Giocatore P13 vs Giocatore P14</td><td>Manacor</td><td>M15</td><td>hard_outdoor</td><td>ATP / ATP</td></tr><tr><td>06/01/2026</td><td>Giocatore P15 vs Giocatore P16</td><td>Manacor</td><td>M15</td><td>hard_outdoor</td><td>ATP / ATP</td></tr><tr><td>06/01/2026</td><td>Giocatore P17 vs Giocatore P18</td><td>Manacor</td><td>M15</td><td>hard_outdoor</td><td>C / ATP</td></tr><tr><td>06/01/2026</td><td>Giocatore P19 vs Giocatore P20</td><td>Antalya</td><td>M25</td><td>clay_outdoor</td><td>ATP / ATP</td></tr></tbody></table></div>
+    </section>
+    <footer>Campione storico da dati Jeff Sackmann / Tennis Abstract, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="./progetto.txt">Testo semplice</a>.</footer>
+  </main>
+</div>
+</div>
+<dialog id="detail" aria-labelledby="detail-title"><div class="panel-head"><h2 id="detail-title">Dettaglio incontro</h2><form method="dialog"><button aria-label="Chiudi dettaglio">✕</button></form></div><div id="detail-content"></div></dialog><script type="application/json" id="sample-data">{"fixtures": [{"date": "2026-01-06", "category": "M15", "draw": "qualifying", "round": "Q3", "tournament": "Manacor", "surface": "hard_outdoor", "starts_at": "2026-01-06T11:00:00+01:00", "time_status": "scheduled", "id": "I01", "players": ["P01", "P02"]}, {"date": "2026-01-06", "category": "M15", "draw": "qualifying", "round": "Q3", "tournament": "Manacor", "surface": "hard_outdoor", "starts_at": "2026-01-06T11:00:00+01:00", "time_status": "scheduled", "id": "I02", "players": ["P03", "P04"]}, {"date": "2026-01-06", "category": "M15", "draw": "qualifying", "round": "Q3", "tournament": "Manacor", "surface": "hard_outdoor", "starts_at": "2026-01-06T11:00:00+01:00", "time_status": "scheduled", "id": "I03", "players": ["P05", "P06"]}, {"date": "2026-01-06", "category": "M15", "draw": "qualifying", "round": "Q3", "tournament": "Manacor", "surface": "hard_outdoor", "starts_at": "2026-01-06T11:00:00+01:00", "time_status": "scheduled", "id": "I04", "players": ["P07", "P08"]}, {"date": "2026-01-06", "category": "M15", "draw": "main", "round": "R32", "tournament": "Manacor", "surface": "hard_outdoor", "starts_at": "2026-01-06T13:30:00+01:00", "time_status": "not_before", "id": "I05", "players": ["P09", "P10"]}, {"date": "2026-01-06", "category": "M15", "draw": "main", "round": "R32", "tournament": "Manacor", "surface": "hard_outdoor", "starts_at": "2026-01-06T13:30:00+01:00", "time_status": "not_before", "id": "I06", "players": ["P11", "P12"]}, {"date": "2026-01-06", "category": "M15", "draw": "main", "round": "R32", "tournament": "Manacor", "surface": "hard_outdoor", "starts_at": "2026-01-06T13:30:00+01:00", "time_status": "not_before", "id": "I07", "players": ["P13", "P14"]}, {"date": "2026-01-06", "category": "M15", "draw": "main", "round": "R32", "tournament": "Manacor", "surface": "hard_outdoor", "starts_at": null, "time_status": "followed_by", "id": "I08", "players": ["P15", "P16"]}, {"date": "2026-01-06", "category": "M15", "draw": "main", "round": "R32", "tournament": "Manacor", "surface": "hard_outdoor", "starts_at": null, "time_status": "followed_by", "id": "I09", "players": ["P17", "P18"]}, {"date": "2026-01-06", "category": "M25", "draw": "main", "round": "R32", "tournament": "Antalya", "surface": "clay_outdoor", "starts_at": null, "time_status": "unknown", "id": "I10", "players": ["P19", "P20"]}], "results": {"P01": {"player": {"name": "Giocatore P01"}, "classification": "ATP"}, "P02": {"player": {"name": "Giocatore P02"}, "classification": "ATP"}, "P03": {"player": {"name": "Giocatore P03"}, "classification": "ATP"}, "P04": {"player": {"name": "Giocatore P04"}, "classification": "C"}, "P05": {"player": {"name": "Giocatore P05"}, "classification": "ATP"}, "P06": {"player": {"name": "Giocatore P06"}, "classification": "C"}, "P07": {"player": {"name": "Giocatore P07"}, "classification": "C"}, "P08": {"player": {"name": "Giocatore P08"}, "classification": "C"}, "P09": {"player": {"name": "Giocatore P09"}, "classification": "D"}, "P10": {"player": {"name": "Giocatore P10"}, "classification": "ATP"}, "P11": {"player": {"name": "Giocatore P11"}, "classification": "ATP"}, "P12": {"player": {"name": "Giocatore P12"}, "classification": "ATP"}, "P13": {"player": {"name": "Giocatore P13"}, "classification": "ATP"}, "P14": {"player": {"name": "Giocatore P14"}, "classification": "ATP"}, "P15": {"player": {"name": "Giocatore P15"}, "classification": "ATP"}, "P16": {"player": {"name": "Giocatore P16"}, "classification": "ATP"}, "P17": {"player": {"name": "Giocatore P17"}, "classification": "C"}, "P18": {"player": {"name": "Giocatore P18"}, "classification": "ATP"}, "P19": {"player": {"name": "Giocatore P19"}, "classification": "ATP"}, "P20": {"player": {"name": "Giocatore P20"}, "classification": "ATP"}}, "schedule_date": "2026-01-06", "as_of": "2026-01-06"}</script></body></html>

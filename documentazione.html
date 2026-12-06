@@ -1,24 +1,18 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Documentazione Tennis Scanner</title><link rel="stylesheet" href="./review.css"></head>
-<body><header class="topbar"><div class="shell topbar-inner">
-<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Tennis Scanner</a>
-<nav aria-label="Navigazione principale" class="nav"><a href="./">Demo</a>
-<a href="./documentazione.html" aria-current="page">Documentazione</a></nav>
-<a class="button button-outline" href="https://tennis-scanner-itf.jazzypier32.chatgpt.site/">App operativa</a>
-</div></header>
-<main class="shell"><article class="docs"><h1>Tennis Scanner &amp; Analytics</h1>
+<html lang="it" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentazione Tennis Scanner</title><link rel="stylesheet" href="./style.css">
+<script type="module" src="./demo.js"></script></head><body><main><article class="docs panel"><nav class="docs-nav" aria-label="Documentazione"><a href="./">Demo</a><a href="./progetto.txt">Testo semplice</a><button type="button" id="theme" aria-pressed="false">☼ Tema chiaro</button></nav><h1>Tennis Scanner &amp; Analytics</h1>
 <p>Il progetto seleziona incontri di singolare maschile ITF M15/M25 per analisi successive. L&#x27;obiettivo è rendere verificabile ogni esclusione e distinguere l&#x27;assenza di prove dall&#x27;assenza di risultati sportivi. Il budget aggiuntivo è €0.</p>
 <h2>Stato dell&#x27;applicazione</h2>
 <p>Operativi: import delle evidenze JSON e del palinsesto CSV, scelta della data del palinsesto e della data di valutazione, filtro ITF M15/M25, classificazione per giocatore, riepilogo, filtri per esito, collegamenti alle fonti ed esportazione JSON. L&#x27;interfaccia operativa elabora gli input nel browser con Python tramite Pyodide. Il motore locale offre anche un archivio SQLite. L&#x27;archivio locale e quello web non sono sincronizzati.</p>
-<p>L&#x27;interfaccia ha due sezioni principali: Nuova scansione e Risultati. La prima contiene i campi per evidenze, palinsesto e date. La seconda contiene contatori, filtro per classe, dettagli delle esclusioni e download del report. Il pulsante Condividi con AI prepara un testo con i link di revisione.</p>
+<p>L&#x27;interfaccia comprende Panoramica, Incontri e Nuova scansione. Panoramica mostra indicatori e barre delle classificazioni cliccabili. Incontri ha ricerca, filtri per categoria, torneo, superficie, data e classe, ordinamento per colonna e schede di dettaglio. Nuova scansione accetta evidenze JSON, CSV facoltativo e date. Il menu laterale si richiude e il tema scuro o chiaro è memorizzato nel browser. Il pulsante Condividi con AI include il riferimento GitHub verificato. La demo riproduce gli incontri reali con alias P01, P02 e così via. Mostra una tabella statica senza JavaScript e abilita filtri e schede quando JavaScript è disponibile.</p>
 <p>Da sviluppare: feed ITF gratuito autorizzato, aggiornamento automatico, copertura storica più ampia, protocollo eseguibile in otto sezioni, archivio web delle valutazioni, PDF/XLSX/CSV, modelli predittivi, contabilità personale e verifica delle strategie.</p>
 <h2>Logica del motore</h2>
 <p>Prima entra solo il singolare maschile M15/M25, principale e qualificazioni. Il calendario è selezionato per data. Il motore controlla gli identificativi e rifiuta duplicati e conflitti storici.</p>
 <p>Il pre-filtro esclude i giocatori con almeno un punto nella classifica ATP di singolare valida alla data di valutazione. Una riga assente da uno snapshot incompleto resta sconosciuta. Il filtro storico esclude in classe D quando esiste un set concluso e vinto contro un avversario con punti ATP al giorno dell&#x27;incontro o alla data di valutazione. I due riferimenti temporali sono indipendenti. A e B richiedono copertura sufficiente e distinguono rispettivamente la presenza e l&#x27;assenza di avversari classificati. C segnala una lacuna che potrebbe cambiare l&#x27;esito. Walkover, bye ed iscrizioni non contano come partite disputate. Nei ritiri contano solo set completati.</p>
 <h2>Fonti e limiti</h2>
-<p>Il campione deriva da un ordine di gioco ufficiale RFET, riscontri ITF e pagine di risultati, e dagli estratti ATP storici di Jeff Sackmann / Tennis Abstract, CC BY-NC-SA 4.0. Il campione contiene quattro qualificazioni M15, cinque partite del principale M15 e una del principale M25. È un sottoinsieme storico. Il mirror disponibile per il pilota arriva a giugno 2026. La demo pubblica mostra conteggi aggregati e omette dati personali, informazioni economiche e file sorgente.</p>
+<p>Il campione deriva da un ordine di gioco ufficiale RFET, riscontri ITF e pagine di risultati, e dagli estratti ATP storici di Jeff Sackmann / Tennis Abstract, CC BY-NC-SA 4.0. Il campione contiene quattro qualificazioni M15, cinque partite del principale M15 e una del principale M25. È un sottoinsieme storico. Il mirror disponibile per il pilota arriva a giugno 2026. La demo pubblica mostra conteggi e dati degli incontri senza nomi, identificativi ATP, fonti individuali o informazioni economiche. Omette il codice del motore.</p>
 <p>- RFET, ordine di gioco: <a href="https://www.rfet.es/descargar/file-competicion-itf_mens/652_OrdenJuego/2026-manacor-1-orden-de-juego.pdf">https://www.rfet.es/descargar/file-competicion-itf_mens/652_OrdenJuego/2026-manacor-1-orden-de-juego.pdf</a></p>
 <p>- ITF, tabelloni e risultati: <a href="https://www.itftennis.com/">https://www.itftennis.com/</a></p>
 <p>- Archivio storico: <a href="https://huggingface.co/datasets/jmatarese/atp-data">https://huggingface.co/datasets/jmatarese/atp-data</a></p>
@@ -61,7 +55,9 @@
 <p>- Budget €0. Nessun servizio esterno attivato. La licenza del software è GPL-3.0. La licenza dei dati è documentata separatamente.</p>
 <h2>0.2.0</h2>
 <p>- Revisione pubblica separata, demo aggregata e documentazione HTML e testo semplice.</p>
-<p>- Condivisione con AI tramite messaggio copiabile dall&#x27;app operativa.</p></article></main>
-<footer class="shell footer"><span>Tennis Scanner &amp; Analytics</span>
-<a href="./progetto.txt">Documentazione in testo semplice</a></footer>
-</body></html>
+<p>- Condivisione con AI tramite messaggio copiabile dall&#x27;app operativa.</p>
+<h2>0.3.0</h2>
+<p>- Dashboard compatta con modalità scura e chiara, navigazione laterale richiudibile, ricerca, filtri, ordinamento e schede degli incontri.</p>
+<p>- Le barre delle classificazioni filtrano il campione. I contatori riflettono gli incontri visualizzati e deduplicano i giocatori.</p>
+<p>- La demo usa gli incontri reali del campione con alias per i giocatori e offre una tabella leggibile senza JavaScript. L&#x27;app privata conserva profili, evidenze, importazione ed esportazione.</p>
+<p>- Il messaggio Condividi con AI include il documento GitHub verificato.</p></article></main></body></html>

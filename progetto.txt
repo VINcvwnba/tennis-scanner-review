@@ -6,7 +6,7 @@ Il progetto seleziona incontri di singolare maschile ITF M15/M25 per analisi suc
 
 Operativi: import delle evidenze JSON e del palinsesto CSV, scelta della data del palinsesto e della data di valutazione, filtro ITF M15/M25, classificazione per giocatore, riepilogo, filtri per esito, collegamenti alle fonti ed esportazione JSON. L'interfaccia operativa elabora gli input nel browser con Python tramite Pyodide. Il motore locale offre anche un archivio SQLite. L'archivio locale e quello web non sono sincronizzati.
 
-L'interfaccia ha due sezioni principali: Nuova scansione e Risultati. La prima contiene i campi per evidenze, palinsesto e date. La seconda contiene contatori, filtro per classe, dettagli delle esclusioni e download del report. Il pulsante Condividi con AI prepara un testo con i link di revisione.
+L'interfaccia comprende Panoramica, Incontri e Nuova scansione. Panoramica mostra indicatori e barre delle classificazioni cliccabili. Incontri ha ricerca, filtri per categoria, torneo, superficie, data e classe, ordinamento per colonna e schede di dettaglio. Nuova scansione accetta evidenze JSON, CSV facoltativo e date. Il menu laterale si richiude e il tema scuro o chiaro è memorizzato nel browser. Il pulsante Condividi con AI include il riferimento GitHub verificato. La demo riproduce gli incontri reali con alias P01, P02 e così via. Mostra una tabella statica senza JavaScript e abilita filtri e schede quando JavaScript è disponibile.
 
 Da sviluppare: feed ITF gratuito autorizzato, aggiornamento automatico, copertura storica più ampia, protocollo eseguibile in otto sezioni, archivio web delle valutazioni, PDF/XLSX/CSV, modelli predittivi, contabilità personale e verifica delle strategie.
 
@@ -18,7 +18,7 @@ Il pre-filtro esclude i giocatori con almeno un punto nella classifica ATP di si
 
 ## Fonti e limiti
 
-Il campione deriva da un ordine di gioco ufficiale RFET, riscontri ITF e pagine di risultati, e dagli estratti ATP storici di Jeff Sackmann / Tennis Abstract, CC BY-NC-SA 4.0. Il campione contiene quattro qualificazioni M15, cinque partite del principale M15 e una del principale M25. È un sottoinsieme storico. Il mirror disponibile per il pilota arriva a giugno 2026. La demo pubblica mostra conteggi aggregati e omette dati personali, informazioni economiche e file sorgente.
+Il campione deriva da un ordine di gioco ufficiale RFET, riscontri ITF e pagine di risultati, e dagli estratti ATP storici di Jeff Sackmann / Tennis Abstract, CC BY-NC-SA 4.0. Il campione contiene quattro qualificazioni M15, cinque partite del principale M15 e una del principale M25. È un sottoinsieme storico. Il mirror disponibile per il pilota arriva a giugno 2026. La demo pubblica mostra conteggi e dati degli incontri senza nomi, identificativi ATP, fonti individuali o informazioni economiche. Omette il codice del motore.
 
 - RFET, ordine di gioco: https://www.rfet.es/descargar/file-competicion-itf_mens/652_OrdenJuego/2026-manacor-1-orden-de-juego.pdf
 - ITF, tabelloni e risultati: https://www.itftennis.com/
@@ -93,3 +93,10 @@ Accesso e copertura fonti, palinsesto, storici e classifiche ATP. Database e mot
 
 - Revisione pubblica separata, demo aggregata e documentazione HTML e testo semplice.
 - Condivisione con AI tramite messaggio copiabile dall'app operativa.
+
+## 0.3.0
+
+- Dashboard compatta con modalità scura e chiara, navigazione laterale richiudibile, ricerca, filtri, ordinamento e schede degli incontri.
+- Le barre delle classificazioni filtrano il campione. I contatori riflettono gli incontri visualizzati e deduplicano i giocatori.
+- La demo usa gli incontri reali del campione con alias per i giocatori e offre una tabella leggibile senza JavaScript. L'app privata conserva profili, evidenze, importazione ed esportazione.
+- Il messaggio Condividi con AI include il documento GitHub verificato.
